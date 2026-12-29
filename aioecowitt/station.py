@@ -29,11 +29,12 @@ def extract_station(data: dict[str, str]) -> EcoWittStation:
     frequence = data.pop("freq", None)
 
     version = None
-    for value in VERSION_FIELDS:
+    for value in sorted(VERSION_FIELDS):
         if value not in data:
             continue
-        version = data.pop(value)
-        break
+        popped = data.pop(value)
+        if version is None:
+            version = popped
 
     return EcoWittStation(
         station=station, model=model, frequence=frequence, key=passkey, version=version

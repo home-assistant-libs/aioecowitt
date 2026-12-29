@@ -104,6 +104,7 @@ async def test_server_firmware_version(
     assert resp.status == 200
 
     assert "Unhandled sensor type ws85_ver" not in caplog.text
+    assert "Unhandled sensor type ws90_ver" not in caplog.text
 
     station = next(iter(ecowitt_server.stations.values()))
     assert station.version == "118"
